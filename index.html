@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio UGC - Créatrice de Vidéos au Maroc</title>
+    <style>
+        /* Variables CSS pour une cohérence visuelle */
+        :root {
+            --primary-color: #e63946;
+            --secondary-color: #f1faee;
+            --text-color: #1d3557;
+            --accent-color: #a8dadc;
+            --light-bg: #f8f9fa;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Réinitialisation et base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--text-color);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-color);
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 30px;
+        }
+
+        .nav-menu a {
+            font-weight: 600;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-color);
+            margin: 5px 0;
+            transition: var(--transition);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(241, 250, 238, 0.8));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: var(--text-color);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(230, 57, 70, 0.3);
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 5%;
+            bottom: 0;
+            width: 45%;
+            max-width: 500px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-image img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background-color: var(--light-bg);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--primary-color);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            color: var(--text-color);
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 300px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: var(--transition);
+            color: white;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .portfolio-category {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 100px 0;
+            background-color: var(--light-bg);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 5rem;
+            color: var(--accent-color);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            margin-bottom: 25px;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .client-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+
+        .client-name {
+            font-weight: 600;
+        }
+
+        .client-role {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .contact-text h3 {
+            margin-bottom: 5px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 10px;
+            transition: var(--transition);
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero-image {
+                width: 40%;
+                right: 3%;
+            }
+            
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image {
+                margin-top: 50px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-image {
+                display: none;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transform: translateY(-150%);
+                opacity: 0;
+                transition: var(--transition);
+                box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .nav-menu li {
+                margin: 20px 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .portfolio-item {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero {
+                height: 90vh;
+            }
+            
+            .section-title h2::after {
+                width: 40px;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+            
+            .contact-info,
+            .contact-form {
+                margin-bottom: 40px;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .contact-icon {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+
+        /* Video Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            position: relative;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            animation: modalOpen 0.5s;
+        }
+
+        @keyframes modalOpen {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-video {
+            width: 100%;
+            height: 500px;
+            max-height: 90vh;
+            background-color: black;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        /* Animation for elements on scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+
+        /* Loading state */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 5px solid var(--primary-color);
+            border-top: 5px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="loader"></div>
+        <p>Chargement du portfolio...</p>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">UGC<span>MAROC</span></a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home">Accueil</a></li>
+                <li><a href="#about">À Propos</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#testimonials">Témoignages</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Création de Vidéos UGC Authentiques au Maroc</h1>
+            <p>J'aide les marques à se connecter avec leur audience marocaine grâce à des vidéos UGC authentiques, naturelles et percutantes qui convertissent.</p>
+            <a href="#contact" class="btn">Travaillons Ensemble</a>
+        </div>
+        <img src="https://cdn.qwenlm.ai/output/09fcd2a6-689b-4355-9caf-b1a0910ee801/t2i/bfd9ac07-cdee-407a-904b-da81c7c6bbf1/1757744008.png?key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNvdXJjZV91c2VyX2lkIjoiMDlmY2QyYTYtNjg5Yi00MzU1LTljYWYtYjFhMDkxMGVlODAxIiwicmVzb3VyY2VfaWQiOiIxNzU3NzQ0MDA4IiwicmVzb3VyY2VfY2hhdF9pZCI6ImQxODlhMGY4LWM0OGMtNDEyMC04NTNlLWQxNGJkZjkxNjdmMyJ9.4irmL7bDWUc9Yw8y9MSAQ15rDR3s047t7tRozmhGY6Y"
+=UGC+Video+Creator" alt="Créatrice de vidéos UGC au Maroc" class="hero-image">
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://cdn.qwenlm.ai/output/09fcd2a6-689b-4355-9caf-b1a0910ee801/t2i/59b5dd74-e770-4a78-be93-168d68d32d1c/1757744167.png?key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNvdXJjZV91c2VyX2lkIjoiMDlmY2QyYTYtNjg5Yi00MzU1LTljYWYtYjFhMDkxMGVlODAxIiwicmVzb3VyY2VfaWQiOiIxNzU3NzQ0MTY3IiwicmVzb3VyY2VfY2hhdF9pZCI6ImQxODlhMGY4LWM0OGMtNDEyMC04NTNlLWQxNGJkZjkxNjdmMyJ9.cBn4CbIYQ8EXEc6Tsj5pn2DL8UYAzVOuF_W1Mb2ex2E"
+text=La+Créatrice" alt="La créatrice de vidéos UGC">
+                </div>
+                <div class="about-text">
+                    <h2>Qui suis-je ?</h2>
+                    <p>Bonjour ! Je suis une créatrice de contenu spécialisée dans la création de vidéos UGC (User Generated Content) au Maroc. Avec plus de 3 ans d'expérience dans le domaine du marketing digital, j'ai développé une expertise unique pour capturer l'essence authentique des produits et services marocains.</p>
+                    <p>Je comprends profondément la culture marocaine, les habitudes de consommation locales et les tendances des réseaux sociaux. Mon approche consiste à créer des vidéos qui ne ressemblent pas à des publicités, mais plutôt à des recommandations sincères venant d'amis ou de familles.</p>
+                    <p>Que ce soit pour des marques locales ou internationales ciblant le marché marocain, je transforme vos produits en histoires captivantes que les consommateurs veulent partager.</p>
+                    <p>Mon objectif ? Aider votre marque à gagner la confiance des consommateurs marocains à travers des contenus authentiques, émotionnels et efficaces.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Mes Services</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🎥</div>
+                    <h3>Vidéos UGC</h3>
+                    <p>Création de vidéos authentiques où des utilisateurs réels présentent votre produit dans des situations de vie quotidienne, avec un ton naturel et convaincant.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3>Contenu pour Réseaux Sociaux</h3>
+                    <p>Des vidéos optimisées pour Instagram Reels, TikTok, Facebook Stories et YouTube Shorts, conçues pour maximiser l'engagement et les partages.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <h3>Stratégie de Contenu</h3>
+                    <p>Développement de stratégies de contenu sur mesure pour votre marque, en tenant compte de votre public cible et de vos objectifs commerciaux.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👥</div>
+                    <h3>Casting & Recrutement</h3>
+                    <p>Recrutement de micro-influenceurs et d'utilisateurs authentiques qui correspondent parfaitement à votre image de marque au Maroc.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎬</div>
+                    <h3>Montage Professionnel</h3>
+                    <p>Montage vidéo haut de gamme avec effets modernes, sous-titres, musique adaptée et rythmes dynamiques pour maximiser la rétention.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Analyse & Optimisation</h3>
+                    <p>Analyse des performances de vos vidéos UGC et recommandations pour améliorer continuellement vos campagnes et ROI.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>Portfolio</h2>
+            </div>
+            <div class="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">Tous</button>
+                <button class="filter-btn" data-filter="beauty">Beauté & Cosmétique</button>
+                <button class="filter-btn" data-filter="food">Alimentaire</button>
+                <button class="filter-btn" data-filter="fashion">Mode & Lifestyle</button>
+                <button class="filter-btn" data-filter="tech">Technologie</button>
+            </div>
+            <div class="portfolio-grid" id="portfolio-grid">
+                <!-- Portfolio items will be dynamically loaded here -->
+                <div class="portfolio-item" data-category="beauty">
+                    <img src="https://placehold.co/600x800/f8f9fa/1d3557?text=Vidéo+UGC+Beauté" alt="Vidéo UGC Beauté">
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">Soin Naturel pour Peau Marocaine</h3>
+                        <p class="portfolio-category">Beauté & Cosmétique</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="food">
+                    <img src="https://placehold.co/600x800/f8f9fa/1d3557?text=Vidéo+UGC+Alimentaire" alt="Vidéo UGC Alimentaire">
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">Thé à la Menthe Traditionnel</h3>
+                        <p class="portfolio-category">Alimentaire</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="fashion">
+                    <img src="https://placehold.co/600x800/f8f9fa/1d3557?text=Vidéo+UGC+Mode" alt="Vidéo UGC Mode">
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">Tenue Traditionnelle Moderne</h3>
+                        <p class="portfolio-category">Mode & Lifestyle</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="tech">
+                    <img src="https://placehold.co/600x800/f8f9fa/1d3557?text=Vidéo+UGC+Technologie" alt="Vidéo UGC Technologie">
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">Chargeur Solaire Portable</h3>
+                        <p class="portfolio-category">Technologie</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="beauty">
+                    <img src="https://placehold.co/600x800/f8f9fa/1d3557?text=Vidéo+UGC+Beauté+2" alt="Vidéo UGC Beauté 2">
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">Huile d'Argan Premium</h3>
+                        <p class="portfolio-category">Beauté & Cosmétique</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="food">
+                    <img src="https://placehold.co/600x800/f8f9fa/1d3557?text=Vidéo+UGC+Alimentaire+2" alt="Vidéo UGC Alimentaire 2">
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">Snacks Locaux Gourmands</h3>
+                        <p class="portfolio-category">Alimentaire</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="fashion">
+                    <img src="https://placehold.co/600x800/f8f9fa/1d3557?text=Vidéo+UGC+Mode+2" alt="Vidéo UGC Mode 2">
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">Accessoires Artisanal</h3>
+                        <p class="portfolio-category">Mode & Lifestyle</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="tech">
+                    <img src="https://placehold.co/600x800/f8f9fa/1d3557?text=Vidéo+UGC+Technologie+2" alt="Vidéo UGC Technologie 2">
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">Appareil de Cuisson Intelligent</h3>
+                        <p class="portfolio-category">Technologie</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Témoignages</h2>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Grâce à ses vidéos UGC, notre taux de conversion a augmenté de 180% en seulement 2 mois ! Elle capture parfaitement l'essence de notre produit et sa manière de raconter des histoires est exceptionnelle."</p>
+                    <div class="client-info">
+                        <img src="https://placehold.co/100x100/e63946/f1faee?text=AM" alt="Amina M." class="client-avatar">
+                        <div>
+                            <h4 class="client-name">Amina M.</h4>
+                            <p class="client-role">Fondatrice de Nour Beauty</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"J'ai travaillé avec plusieurs créatrices de contenu, mais elle est la seule qui comprend vraiment le marché marocain. Ses vidéos ont un vrai impact émotionnel et sont très partagées par nos clients."</p>
+                    <div class="client-info">
+                        <img src="https://placehold.co/100x100/e63946/f1faee?text=SK" alt="Samir K." class="client-avatar">
+                        <div>
+                            <h4 class="client-name">Samir K.</h4>
+                            <p class="client-role">Directeur Marketing, Zaytouna Foods</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Les vidéos qu'elle crée semblent être faites par des consommatrices ordinaires, mais elles génèrent des ventes extraordinaires. Notre communauté a grandi de 300% depuis notre collaboration."</p>
+                    <div class="client-info">
+                        <img src="https://placehold.co/100x100/e63946/f1faee?text=LF" alt="Lina F." class="client-avatar">
+                        <div>
+                            <h4 class="client-name">Lina F.</h4>
+                            <p class="client-role">Responsable Communication, Atlas Tech</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contactez-moi</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <p>Prête à transformer votre marque avec des vidéos UGC authentiques ? Contactez-moi pour discuter de votre projet !</p>
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-text">
+                            <h3>Email</h3>
+                            <p>contact@ugcmaroc.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-text">
+                            <h3>Téléphone</h3>
+                            <p>+212 6 XX XX XX XX</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-text">
+                            <h3>Localisation</h3>
+                            <p>Casablanca, Maroc</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🌐</div>
+                        <div class="contact-text">
+                            <h3>Réseaux Sociaux</h3>
+                            <p>Instagram & TikTok @ugcmaroc</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" id="contact-form">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Votre nom" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-control" placeholder="Votre email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Sujet">
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-control" placeholder="Votre message..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Envoyer le Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#" class="social-link">ig</a>
+                <a href="#" class="social-link">tt</a>
+                <a href="#" class="social-link">fb</a>
+                <a href="#" class="social-link">in</a>
+            </div>
+            <p>&copy; 2023 UGC MAROC. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <iframe class="modal-video" src="" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <script>
+        // Loading screen
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loading').style.display = 'none';
+            }, 1500);
+        });
+
+        // Mobile navigation toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Portfolio filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Get filter value
+                const filter = button.getAttribute('data-filter');
+                
+                // Filter portfolio items
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Portfolio video modal
+        const modal = document.getElementById('videoModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalVideo = document.querySelector('.modal-video');
+
+        document.querySelectorAll('.portfolio-item').forEach(item => {
+            item.addEventListener('click', () => {
+                // In a real implementation, you would set the actual video URL
+                // For demo purposes, we'll use a placeholder
+                modalVideo.src = "https://www.youtube.com/embed/dQw4w9WgXcQ";
+                modal.style.display = 'flex';
+            });
+        });
+
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+            modalVideo.src = "";
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                modalVideo.src = "";
+            }
+        });
+
+        // Form submission
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Merci pour votre message ! Je vous répondrai dans les plus brefs délais.');
+            contactForm.reset();
+        });
+
+        // Animation on scroll
+        const fadeElements = document.querySelectorAll('.about-content, .services-grid, .testimonial-grid, .contact-container, .portfolio-grid');
+
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(element => {
+            element.classList.add('fade-in');
+            observer.observe(element);
+        });
+
+        // Add some visual feedback to buttons
+        document.querySelectorAll('.btn, .filter-btn').forEach(button => {
+            button.addEventListener('mouseenter', () => {
+                button.style.transform = 'translateY(-3px)';
+            });
+            
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
